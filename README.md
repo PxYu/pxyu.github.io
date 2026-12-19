@@ -2,7 +2,7 @@
 
 Personal site of **Puxuan Yu (Martin)** — Senior AI & Search Engineer at Snowflake.
 
-**[pxyu.github.io](https://pxyu.github.io)**
+**[ypx6.com](https://ypx6.com)**
 
 Built with vanilla HTML/CSS/JS. Pixel typography uses Pixelify Sans, VT323, and DotGothic16; classic typography uses Fraunces and STIX Two Text. Contact icons are custom pixel art. Globe rendered with Canvas + TopoJSON.
 

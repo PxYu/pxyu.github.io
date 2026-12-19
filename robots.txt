@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pxyu.github.io/sitemap.xml
+Sitemap: https://ypx6.com/sitemap.xml
