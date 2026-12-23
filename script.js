@@ -770,10 +770,7 @@ systemDarkMode.addEventListener('change', (event) => {
     ? String.fromCodePoint(...[...code.toUpperCase()].map(c => 127397 + c.charCodeAt(0)))
     : '';
 
-  // "City, ST, USA" for the US (state abbreviation); "City, 🇨🇳" elsewhere.
-  const formatCityLocation = (city, regionCode, countryCode) => countryCode === 'US'
-    ? `${city}, ${regionCode}, USA`
-    : `${city}, ${countryFlag(countryCode)}`;
+  const formatCityLocation = (city, countryCode) => `${city} ${countryFlag(countryCode)}`.trim();
 
   fetch('https://ipapi.co/json/')
     .then(r => r.json())
@@ -782,8 +779,10 @@ systemDarkMode.addEventListener('change', (event) => {
       visitorLat = d.latitude;
       visitorLng = d.longitude;
       rot = -visitorLng * Math.PI / 180;
+      const place = d.city ? formatCityLocation(d.city, d.country_code) : '';
+      window.visitorLocation = { lat: visitorLat, lng: visitorLng, place };
       const label = document.getElementById('globe-city');
-      if (label && d.city) label.textContent = formatCityLocation(d.city, d.region_code, d.country_code);
+      if (label && place) label.textContent = place;
     })
     .catch(() => {});
 
@@ -1105,7 +1104,7 @@ systemDarkMode.addEventListener('change', (event) => {
       const ly = e.clientY - rect.top - 28;
 
       if (wuhanScreen && Math.hypot(mx - wuhanScreen.sx, my - wuhanScreen.sy) < hitR) {
-        tooltip.textContent = `🏠 Wuhan, ${countryFlag('CN')}`;
+        tooltip.textContent = `🏠 Wuhan ${countryFlag('CN')}`;
         tooltip.style.left = lx + 'px';
         tooltip.style.top = ly + 'px';
         tooltip.style.opacity = '1';
