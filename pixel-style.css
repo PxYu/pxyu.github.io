@@ -1,9 +1,18 @@
 /* Optional pixel game styling. Enabled by site-config.js. */
+
+/* VT323 has no Chinese glyphs; the range keeps this 600 KB file unloaded until Chinese text appears. */
+@font-face {
+    font-family: "Fusion Pixel SC";
+    src: url("https://cdn.jsdelivr.net/npm/@fontsource/fusion-pixel-12px-proportional-sc@5.3.1/files/fusion-pixel-12px-proportional-sc-latin-400-normal.woff2") format("woff2");
+    font-display: swap;
+    unicode-range: U+2E80-2FDF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+FF00-FFEF;
+}
+
 :root {
-    --font-text: "Flag Emoji", "VT323", ui-monospace, monospace;
+    --font-text: "Flag Emoji", "VT323", "Fusion Pixel SC", ui-monospace, monospace;
     --font-name: "Pixelify Sans", ui-monospace, monospace;
     --font-cjk-name: "DotGothic16", monospace;
-    --font-mono: "VT323", ui-monospace, monospace;
+    --font-mono: "VT323", "Fusion Pixel SC", ui-monospace, monospace;
     --text: #3b4358;
     --text-secondary: #616b7b;
     --heading: #303b50;
@@ -187,8 +196,6 @@ body.dark-theme .panel:hover {
 #visitor-globe { width: 160px; height: 160px; border-radius: 0; image-rendering: pixelated; }
 .globe-city { font-size: 16px; max-width: 150px; }
 .globe-tooltip { font-size: 16px; border: 2px solid var(--border); border-radius: 0; box-shadow: 3px 3px 0 var(--pixel-shadow); }
-
-.map-button, .world-map-bar button { box-shadow: 3px 3px 0 var(--pixel-shadow); font-family: var(--font-name); font-size: 15px; }
 
 section { padding: 24px 28px; margin-bottom: 24px; }
 h2 {

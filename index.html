@@ -69,9 +69,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,wght@11..144,0..100,600;11..144,0..100,700&amp;family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=world-map">
+    <link rel="stylesheet" href="style.css?v=flag-font">
     <link id="pixel-fonts" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=Pixelify+Sans:wght@400;600;700&amp;family=VT323&amp;display=swap" rel="stylesheet" media="not all">
-    <link id="pixel-style" rel="stylesheet" href="pixel-style.css?v=world-map" media="not all">
+    <link id="pixel-style" rel="stylesheet" href="pixel-style.css?v=fusion-pixel" media="not all">
     <script src="site-config.js"></script>
     <script>
         const pixelStyleMedia = window.siteConfig.pixelStyle ? 'all' : 'not all';
@@ -139,25 +139,11 @@
                         </nav>
                     </div>
                     <div class="globe-wrap">
-                        <button class="globe-canvas-wrap" type="button" data-map-toggle aria-expanded="false" aria-controls="world-map" aria-label="Explore my world map">
-                            <canvas id="visitor-globe" width="320" height="320"></canvas>
-                            <span id="globe-tooltip" class="globe-tooltip">🏠 Wuhan 🇨🇳</span>
-                        </button>
-                        <span id="globe-city" class="globe-city"></span>
-                        <button class="map-button" type="button" data-map-toggle aria-expanded="false" aria-controls="world-map">Explore my map</button>
-                    </div>
-                    <button class="map-button map-button-mobile" type="button" data-map-toggle aria-expanded="false" aria-controls="world-map">Explore my map</button>
-                </div>
-                <div id="world-map" class="world-map" role="region" aria-label="World map of my career" hidden>
-                    <div class="world-map-scroll">
-                        <div class="world-map-stage">
-                            <canvas id="world-map-canvas" aria-hidden="true"></canvas>
+                        <div class="globe-canvas-wrap">
+                            <canvas id="visitor-globe" width="320" height="320" aria-label="Rotating globe showing visitor location"></canvas>
+                            <div id="globe-tooltip" class="globe-tooltip">🏠 Wuhan 🇨🇳</div>
                         </div>
-                    </div>
-                    <div class="world-map-bar">
-                        <p class="world-map-log" aria-live="polite"></p>
-                        <button class="world-map-close" type="button">Close</button>
-                        <button class="world-map-next" type="button">Next turn</button>
+                        <span id="globe-city" class="globe-city"></span>
                     </div>
                 </div>
             </header>
@@ -406,7 +392,6 @@
         </div>
     </div>
     <script src="topojson.min.js"></script>
-    <script src="script.js?v=world-map"></script>
-    <script src="world-map.js"></script>
+    <script src="script.js?v=flag-font"></script>
 </body>
 </html>
