@@ -770,7 +770,11 @@ systemDarkMode.addEventListener('change', (event) => {
     ? String.fromCodePoint(...[...code.toUpperCase()].map(c => 127397 + c.charCodeAt(0)))
     : '';
 
-  const formatCityLocation = (city, countryCode) => `${city} ${countryFlag(countryCode)}`.trim();
+  // "City, ST 🇺🇸" for the US (state abbreviation); "City 🇨🇳" elsewhere.
+  const formatCityLocation = (city, regionCode, countryCode) => {
+    const place = countryCode === 'US' && regionCode ? `${city}, ${regionCode}` : city;
+    return `${place} ${countryFlag(countryCode)}`.trim();
+  };
 
   fetch('https://ipapi.co/json/')
     .then(r => r.json())
@@ -780,7 +784,7 @@ systemDarkMode.addEventListener('change', (event) => {
       visitorLng = d.longitude;
       rot = -visitorLng * Math.PI / 180;
       const label = document.getElementById('globe-city');
-      if (label && d.city) label.textContent = formatCityLocation(d.city, d.country_code);
+      if (label && d.city) label.textContent = formatCityLocation(d.city, d.region_code, d.country_code);
     })
     .catch(() => {});
 
