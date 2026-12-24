@@ -779,10 +779,8 @@ systemDarkMode.addEventListener('change', (event) => {
       visitorLat = d.latitude;
       visitorLng = d.longitude;
       rot = -visitorLng * Math.PI / 180;
-      const place = d.city ? formatCityLocation(d.city, d.country_code) : '';
-      window.visitorLocation = { lat: visitorLat, lng: visitorLng, place };
       const label = document.getElementById('globe-city');
-      if (label && place) label.textContent = place;
+      if (label && d.city) label.textContent = formatCityLocation(d.city, d.country_code);
     })
     .catch(() => {});
 
